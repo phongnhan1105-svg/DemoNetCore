@@ -1,0 +1,34 @@
+﻿@model List<DemoNetCoreMVC.Models.Todo>
+
+<h2>DANH SÁCH CÔNG VIỆC</h2>
+
+<a asp-action="Create">Tạo mới công việc</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Tên công việc</th>
+            <th>Hoàn thành</th>
+            <th>Chức năng</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>
+                    <input type="checkbox" @(item.IsDone ? "checked" : "") disabled />
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Sửa</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Chi tiết</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id"
+                       onclick="return confirm('Bạn có chắc chắn muốn xóa?')">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
